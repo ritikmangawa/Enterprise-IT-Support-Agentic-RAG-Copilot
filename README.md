@@ -74,7 +74,11 @@ User Query (Web UI / POST /api/chat)
 ```
 
 ---
+### LangGraph Execution Graph
+![LangGraph Agentic RAG Workflow](assets/langgraph-workflow.png)
 
+### System Architecture Diagram
+![Agentic RAG Architecture with Pinecone and Tavily](assets/agentic-rag-architecture.png)
 ## Key Features
 
 - **Agentic RAG Orchestration (LangGraph):** Multi-step stateful workflow with relevance grading, query rewriting, retry caps, and web fallback.
