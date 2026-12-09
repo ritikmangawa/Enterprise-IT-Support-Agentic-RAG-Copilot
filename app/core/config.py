@@ -10,8 +10,9 @@ class Settings(BaseSettings):
 
     groq_api_key: str = ""
     groq_model: str = "openai/gpt-oss-120b"
-    embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
-
+    # embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
+    embedding_model: str = "llama-text-embed-v2"
+    
     openai_api_key: str = ""
     tavily_api_key: str = ""
     pinecone_api_key: str = ""

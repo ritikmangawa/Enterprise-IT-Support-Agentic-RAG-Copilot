@@ -1,10 +1,11 @@
+
 import time
 from pinecone import Pinecone , ServerlessSpec
 from langchain_openai import OpenAIEmbeddings
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_pinecone import PineconeVectorStore
 from app.core.config import get_settings
-
+from langchain_pinecone import PineconeEmbeddings
 settings = get_settings()
 
 
@@ -17,6 +18,7 @@ EMBEDDING_DIMENSIONS = {
     "text-embedding-3-large": 3072,
     "text-embedding-ada-002": 1536,
     "all-minilm-l6-v2": 384,
+    "llama-text-embed-v2": 1024,
     "sentence-transformers/all-minilm-l6-v2": 384,
 }
 
@@ -38,6 +40,8 @@ def get_embedding_dimension(model_name: str | None = None) -> int:
         return 1536
     if "all-minilm" in normalized:
         return 384
+    if "llama-text-embed-v2" in normalized:
+        return 1024
 
     raise ValueError(
         f"Unsupported embedding model '{model_name or settings.embedding_model}' for Pinecone. "
@@ -57,12 +61,21 @@ def get_embedding_dimension(model_name: str | None = None) -> int:
 #         )
 #     return _embeddings
 
+# def get_embeddings():
+#     global _embeddings
+#     if _embeddings is None:
+#         _embeddings = HuggingFaceEmbeddings(model_name=settings.embedding_model)
+#     return _embeddings
 def get_embeddings():
     global _embeddings
     if _embeddings is None:
-        _embeddings = HuggingFaceEmbeddings(model_name=settings.embedding_model)
+        if not settings.pinecone_api_key:
+            raise RuntimeError("PINECONE_API_KEY is missing")
+        _embeddings = PineconeEmbeddings(
+            model=settings.embedding_model,
+            pinecone_api_key=settings.pinecone_api_key,
+        )
     return _embeddings
-
 
 def ensure_index():
     if not settings.pinecone_api_key:
